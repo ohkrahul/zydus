@@ -7,8 +7,8 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const ist = (d, opts) => new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', ...opts });
 // "played to the end" = at least 90% of the song (3:11 and 3:53)
 const FULL1 = 172, FULL2 = 210;
-// On the espresso cards: Anthem 1 = blue, Anthem 2 = gold. The pair passes the colour-blind check (ΔE 28) and the dark-mode
-// lightness band; espresso labels on both are above 4.5:1.
+// On the purple cards: Anthem 1 = blue, Anthem 2 = gold. The pair passes the colour-blind check (ΔE 28) and the dark-mode
+// lightness band; deep-purple labels on both are above 4.5:1.
 const C1 = '#5a85ec', C2 = '#c98b10';
 
 export async function GET() {
@@ -47,7 +47,7 @@ export async function GET() {
     <p class="hero">${hero}</p>
     <p class="sub">${sub}</p>
     <div class="split" role="img" aria-label="Anthem 1: ${r.a1} votes (${p1}%). Anthem 2: ${r.a2} votes (${p2}%).">
-      ${r.total ? block(1, r.a1, p1, C1, '#1c120b') + block(2, r.a2, p2, C2, '#1c120b') : '<span class="seg empty"></span>'}
+      ${r.total ? block(1, r.a1, p1, C1, '#2a0d26') + block(2, r.a2, p2, C2, '#2a0d26') : '<span class="seg empty"></span>'}
     </div>
     <ul class="legend"><li><i class="sw" style="background:${C1}"></i>Anthem 1</li><li><i class="sw" style="background:${C2}"></i>Anthem 2</li></ul>
   </section>
@@ -78,56 +78,56 @@ export async function GET() {
 
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1c120b"><link rel="icon" href="data:,">
+<meta name="theme-color" content="#2a0d26"><link rel="icon" href="data:,">
 <title>Anthem poll results: Zydus at 75</title>
 <style>
   @font-face { font-family: Exo; src: url(/fonts/exo-var.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
   * { box-sizing: border-box; }
-  body { margin: 0; color: #f3e6d3; font: 500 16px/1.5 Exo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #1c120b; }
+  body { margin: 0; color: #f7e7f2; font: 500 16px/1.5 Exo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #2a0d26; }
   /* the sky sits on a fixed layer: background-attachment: fixed is ignored on phones */
   body::before { content: ''; position: fixed; inset: 0; z-index: -1;
-         background: radial-gradient(60rem 36rem at 100% 0%, #4a2c16 0%, transparent 62%),
-                     radial-gradient(46rem 34rem at 0% 100%, #33200f 0%, transparent 62%),
-                     linear-gradient(180deg, #23160e 0%, #1c120b 50%, #170f09 100%); }
+         background: radial-gradient(60rem 36rem at 100% 0%, #8e3f83 0%, transparent 62%),
+                     radial-gradient(46rem 34rem at 0% 100%, #4a1842 0%, transparent 62%),
+                     linear-gradient(180deg, #34102f 0%, #2a0d26 50%, #1f091c 100%); }
   main { max-width: 52rem; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; }
   .k { margin: 0; color: #f5b72e; font-weight: 650; }
-  .live { margin: 0; color: #d6c3a9; font-size: .875rem; display: flex; align-items: center; gap: .5rem; }
+  .live { margin: 0; color: #e2c8da; font-size: .875rem; display: flex; align-items: center; gap: .5rem; }
   .live i { width: .5rem; height: .5rem; border-radius: 50%; background: #f5b72e; animation: blink 2s ease-in-out infinite; }
   @keyframes blink { 50% { opacity: .25; } }
 
-  .lead, .tiles .tile, .detail { background: rgba(43, 28, 18, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-                                 border: 1px solid rgba(255, 214, 160, .14); border-radius: 1.5rem; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .6); }
+  .lead, .tiles .tile, .detail { background: rgba(58, 22, 52, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+                                 border: 1px solid rgba(240, 190, 228, .16); border-radius: 1.5rem; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .6); }
   .lead { margin-top: 1.25rem; padding: 1.5rem 1.25rem 1.25rem; }
-  .label { margin: 0; color: #fff4e3; font-weight: 700; font-size: clamp(1.25rem, 4.5vw, 1.625rem); }
-  .hero { margin: .25rem 0 0; color: #fff4e3; font-weight: 800; font-size: clamp(4rem, 18vw, 6.5rem); line-height: 1; letter-spacing: -.03em; }
+  .label { margin: 0; color: #fff4fb; font-weight: 700; font-size: clamp(1.25rem, 4.5vw, 1.625rem); }
+  .hero { margin: .25rem 0 0; color: #fff4fb; font-weight: 800; font-size: clamp(4rem, 18vw, 6.5rem); line-height: 1; letter-spacing: -.03em; }
   .sub { margin: .5rem 0 1.25rem; }
 
   /* one whole, two parts: a tall segmented bar, 2px gap between the blocks */
   .split { display: flex; gap: 2px; height: 28px; }
   .seg { display: flex; align-items: center; padding: 0 .625rem; border-radius: 4px; min-width: 0; overflow: hidden;
          font-weight: 700; font-size: .9375rem; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
-  .seg.empty { flex: 1; background: #3a2819; }
-  .legend { list-style: none; display: flex; gap: 1.25rem; margin: .75rem 0 0; padding: 0; font-size: .9375rem; color: #fff4e3; }
+  .seg.empty { flex: 1; background: #4b1f45; }
+  .legend { list-style: none; display: flex; gap: 1.25rem; margin: .75rem 0 0; padding: 0; font-size: .9375rem; color: #fff4fb; }
   .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: 3px; margin-right: .5rem; vertical-align: -1px; }
 
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .75rem; }
   .tile { padding: 1rem 1.125rem; }
-  .tile p { margin: 0; font-size: .9375rem; color: #d6c3a9; }
-  .tile b { display: block; margin-top: .125rem; color: #fff4e3; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
-  .tile small { color: #d6c3a9; font-size: .875rem; }
+  .tile p { margin: 0; font-size: .9375rem; color: #e2c8da; }
+  .tile b { display: block; margin-top: .125rem; color: #fff4fb; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+  .tile small { color: #e2c8da; font-size: .875rem; }
   @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(4, 1fr); } }
 
   .detail { margin-top: .75rem; padding: 1.25rem; overflow-x: auto; }
-  h2 { margin: 0 0 .75rem; color: #fff4e3; font-size: 1.125rem; font-weight: 650; }
+  h2 { margin: 0 0 .75rem; color: #fff4fb; font-size: 1.125rem; font-weight: 650; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9375rem; }
-  th, td { padding: .625rem .5rem; text-align: right; border-top: 1px solid rgba(255, 214, 160, .14); white-space: nowrap; }
-  thead th { border-top: 0; color: #d6c3a9; font-weight: 600; font-size: .875rem; white-space: normal; vertical-align: bottom; }
-  th:first-child { text-align: left; padding-left: 0; color: #fff4e3; font-weight: 650; }
+  th, td { padding: .625rem .5rem; text-align: right; border-top: 1px solid rgba(240, 190, 228, .16); white-space: nowrap; }
+  thead th { border-top: 0; color: #e2c8da; font-weight: 600; font-size: .875rem; white-space: normal; vertical-align: bottom; }
+  th:first-child { text-align: left; padding-left: 0; color: #fff4fb; font-weight: 650; }
   td:last-child, th:last-child { padding-right: 0; }
-  .note { margin: .75rem 0 0; color: #d6c3a9; font-size: .875rem; }
+  .note { margin: .75rem 0 0; color: #e2c8da; font-size: .875rem; }
 
-  footer { margin-top: 1.5rem; color: #d6c3a9; font-size: .9375rem; }
+  footer { margin-top: 1.5rem; color: #e2c8da; font-size: .9375rem; }
   footer p { margin: 0 0 .5rem; }
   footer a { color: #f5b72e; font-weight: 650; }
   .copy { margin-left: .5rem; padding: .375rem .875rem; border-radius: 999px; border: 1.5px solid #f5b72e; background: transparent;

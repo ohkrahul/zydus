@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1c120b">
+<meta name="theme-color" content="#2a0d26">
 <title>Zydus at 75: choose our anthem</title>
 <meta property="og:title" content="Zydus at 75: choose our anthem">
 <meta property="og:description" content="Listen to two anthem options and vote for the one that best reflects the Zydus journey. Confidential: please don't share outside your group.">
@@ -12,18 +12,23 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/exo-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Dark espresso with cream text (the COO found the light page hard to read) and gold for everything you press. Both anthems look exactly alike: the page must not favour either. */
+  /* The Zydus logo's purple (#b3559f), deepened so cream text stays readable (13:1 on the cards; the COO found the light
+     page hard to read); the logo purple itself glows from the top corner. Gold for everything you press. Both anthems look exactly alike: the page must not favour either. */
   @font-face { font-family: Exo; src: url(/fonts/exo-var.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
   :root {
-    --bg: #1c120b;          /* espresso */
-    --card: rgba(43, 28, 18, .94);
-    --line: rgba(255, 214, 160, .14);
-    --tint: #5b4431;        /* unplayed bars */
-    --ink: #fff4e3;         /* headings */
-    --text: #f3e6d3;        /* body, 13:1 on the cards */
-    --quiet: #d6c3a9;
+    --bg: #2a0d26;          /* deep Zydus purple */
+    --card: rgba(58, 22, 52, .94);
+    --line: rgba(240, 190, 228, .16);
+    --tint: #6d3b64;        /* unplayed bars */
+    --ink: #fff4fb;         /* headings */
+    --text: #f7e7f2;        /* body, 13:1 on the cards */
+    --quiet: #e2c8da;
     --gold: #f5b72e;        /* play, progress, the buttons to press; also gold text (9:1) */
     --cream: #fff1dc;       /* Submit, focus rings */
+    --glow-a: #8e3f83; --glow-b: #4a1842; --sky-top: #34102f; --sky-end: #1f091c;   /* the sky */
+    --well: #4b1f45; --well-text: #e6cbe0; --off-text: #dcbcd3;                      /* locked buttons */
+    --spent: #3d1838; --spent-text: #c9a7c0;                                         /* the anthem not picked, after voting */
+    --veil: rgba(30, 8, 27, .82);                                                    /* behind the thank-you */
     --font: Exo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --ease: cubic-bezier(.2, .7, .2, 1);
   }
@@ -34,21 +39,22 @@
          padding: max(1.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 2rem max(1.25rem, env(safe-area-inset-left)); }
   @media (min-width: 44rem) { main { padding: 2.25rem 1.25rem 3rem; } }
 
-  /* the sky: a warm glow on espresso (no rings: they crossed the text) */
+  /* the sky: the logo purple glowing on deep purple (no rings: they crossed the text) */
   .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-         background: radial-gradient(60rem 36rem at 100% 0%, #4a2c16 0%, transparent 62%),
-                     radial-gradient(46rem 34rem at 0% 100%, #33200f 0%, transparent 62%),
-                     linear-gradient(180deg, #23160e 0%, #1c120b 50%, #170f09 100%); }
+         background: radial-gradient(60rem 36rem at 100% 0%, var(--glow-a) 0%, transparent 62%),
+                     radial-gradient(46rem 34rem at 0% 100%, var(--glow-b) 0%, transparent 62%),
+                     linear-gradient(180deg, var(--sky-top) 0%, var(--bg) 50%, var(--sky-end) 100%); }
 
   /* one load sequence: the words rise in, then the panels, then the waveforms grow */
   .rise { animation: rise .8s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 110ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
 
-  .byline { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .75rem; padding: .3rem .75rem .3rem .55rem; border-radius: 999px;
-             background: rgba(245, 183, 46, .14); color: var(--gold); font-weight: 650; font-size: .9375rem; }
-  .byline svg { width: 1rem; height: 1rem; }
+  .byline { display: inline-block; margin: 0 0 .75rem; padding: .3rem .875rem; border-radius: 999px;
+             background: rgba(255, 241, 220, .1); color: var(--gold); font-weight: 650; font-size: .9375rem; }
   h1 { margin: 0; color: var(--ink); font: 750 clamp(2rem, 8.4vw, 3.875rem)/1.06 var(--font); letter-spacing: -.02em; max-width: 14ch; }
   .intro { margin: .75rem 0 0; max-width: 40rem; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+  .intro p { margin: 0; }
+  .intro p + p { margin-top: .625rem; }
   .anthems { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   .anthem { position: relative; min-width: 0; border-radius: 1.375rem; padding: 1.125rem 1rem 1rem;
             background: var(--card); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -123,7 +129,7 @@
   .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .choice input:disabled { cursor: not-allowed; }
   .choice span { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 4rem; padding: .75rem;
-                 border-radius: 1.125rem; border: 2px solid transparent; background: #3a2819; color: #d3bfa3;
+                 border-radius: 1.125rem; border: 2px solid transparent; background: var(--well); color: var(--well-text);
                  font: 750 1.25rem/1.1 var(--font); white-space: nowrap; pointer-events: none;
                  transition: background .35s, color .35s, box-shadow .35s, transform .2s var(--ease), border-color .35s; }
   /* open: bright, filled, glowing, so it is obvious these are the buttons to press */
@@ -135,14 +141,14 @@
                                          box-shadow: 0 14px 30px -12px rgba(245, 183, 46, .9), 0 0 0 4px rgba(255, 241, 220, .55); }
   .choice input:checked + span::before { content: '✓'; }
   .ballot.picked .choice input:not(:checked) + span { background: transparent; color: var(--text); border-color: rgba(255, 241, 220, .45); box-shadow: none; animation: none; }
-  .voted .choice input:not(:checked) + span { background: #2f2016; color: #b8a286; box-shadow: none; animation: none; }
+  .voted .choice input:not(:checked) + span { background: var(--spent); color: var(--spent-text); box-shadow: none; animation: none; }
   .choice input:focus-visible + span { outline: 3px solid var(--cream); outline-offset: 3px; }
   .submit { display: block; width: 100%; max-width: 34rem; min-height: 3.5rem; margin: 1rem auto 0; padding: .875rem 1.25rem;
             border: 0; border-radius: 999px; background: var(--cream); color: var(--bg); font: 700 1.125rem/1.2 var(--font); cursor: pointer;
             box-shadow: 0 14px 30px -14px rgba(255, 241, 220, .6); transition: background .3s, color .3s, box-shadow .3s; }
   .submit:not(:disabled) { animation: throb 1.4s ease-in-out infinite; }
   @keyframes throb { 50% { transform: scale(1.025); box-shadow: 0 14px 30px -14px rgba(255, 241, 220, .6), 0 0 0 .5rem rgba(255, 241, 220, .14); } }
-  .submit:disabled { background: #3a2819; color: #c9b293; box-shadow: none; cursor: not-allowed; }
+  .submit:disabled { background: var(--well); color: var(--off-text); box-shadow: none; cursor: not-allowed; }
   .submit[aria-busy="true"] { animation: none; opacity: .8; }
   .once { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1rem 0 0; color: var(--gold); font-size: .9375rem; line-height: 1.4; font-weight: 650; }
   .once svg { width: 1rem; height: 1rem; flex: none; fill: currentColor; }
@@ -155,7 +161,7 @@
 
   /* the vote moment: a flash from the button, a heart that pops and beats, confetti (canvas) over everything */
   .cheer { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1.5rem; cursor: pointer;
-           background: rgba(22, 14, 8, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+           background: var(--veil); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
            animation: fade .35s ease-out backwards; }
   .cheer[hidden] { display: none; }
   .cheer::before { content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -216,11 +222,15 @@
 <div class="sky" aria-hidden="true"></div>
 
 <main id="poll">
-  <p class="byline rise"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#f5b72e" d="M50 88C20 66 2 50 2 28 2 12 14 2 28 2c10 0 18 6 22 14C54 8 62 2 72 2c14 0 26 10 26 26 0 22-18 38-48 60z"/></svg>Zydus at 75</p>
+  <p class="byline rise">Zydus at 75</p>
   <h1 class="rise" style="--d:1">Which anthem tells our story?</h1>
-  <p class="intro rise" style="--d:2">As Zydus prepares to celebrate 75 years, we want to find the music that best captures our legacy,
-    our milestones and where we are headed. Listen to both options and vote for the one that best reflects the spirit
-    and journey of Zydus.</p>
+  <div class="intro rise" style="--d:2">
+    <p>As Zydus prepares to celebrate its 75-year journey, we are conducting a small research exercise to understand which
+      musical direction best captures the organisation’s legacy, milestones and aspirations for the future.</p>
+    <p>We invite you to listen to the two options shared below and vote for the one you feel best reflects the spirit and
+      journey of Zydus.</p>
+    <p>Your feedback will help us understand which direction resonates better for this milestone celebration.</p>
+  </div>
   <div class="anthems">
     <!-- data-peaks: scripts/peaks.mjs. Both anthems are styled the same on purpose: the page must not favour either. -->
     <article class="anthem rise" style="--d:3" data-n="1" data-dur="191.7"
