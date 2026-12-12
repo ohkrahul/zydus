@@ -51,6 +51,14 @@
   .byline { margin: 0 0 .5rem; color: var(--teal-ink); font-weight: 650; font-size: 1rem; }
   h1 { margin: 0; color: var(--ink); font: 750 clamp(2.125rem, 7.5vw, 3.875rem)/1.04 var(--font); letter-spacing: -.02em; max-width: 14ch; }
   .intro { margin: 1rem 0 0; max-width: 38rem; }
+  /* one vote per person: said up front, and again on the confirm tap */
+  .once { display: inline-flex; align-items: center; gap: .625rem; margin: 1rem 0 0; padding: .625rem 1rem; border-radius: 1rem;
+          background: rgba(160, 74, 142, .07); border: 1px solid rgba(160, 74, 142, .25); color: var(--magenta);
+          font-weight: 600; font-size: .9375rem; line-height: 1.4; }
+  .once svg { width: 1.125rem; height: 1.125rem; flex: none; fill: currentColor; }
+  .voted .once { display: none; }
+  .final { display: none; margin: .625rem 0 0; text-align: center; color: var(--magenta); font-size: .875rem; font-weight: 600; }
+  .vote.armed + .final { display: block; animation: pop .35s ease-out; }
 
   .anthems { margin-top: 2rem; display: grid; gap: 1rem; }
   .anthem { position: relative; border-radius: 1.5rem; padding: 1.5rem 1.25rem;
@@ -174,6 +182,8 @@
   <p class="intro rise" style="--d:2">As Zydus prepares to celebrate 75 years, we want to find the music that best captures our legacy,
     our milestones and where we are headed. Listen to both options and vote for the one that best reflects the spirit
     and journey of Zydus.</p>
+  <p class="once rise" style="--d:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+    You can vote only once, so listen to both anthems before you choose.</p>
 
   <div class="anthems">
     <!-- data-peaks: scripts/peaks.mjs. Both anthems are styled the same on purpose: the page must not favour either. -->
@@ -192,6 +202,7 @@
       <div class="meta"><span class="time">0:00</span><span class="heard-mark">✓ Heard</span></div>
       <audio src="/anthem-1.mp3" preload="none"></audio>
       <button class="vote" type="button" aria-disabled="true">Vote for Anthem 1</button>
+      <p class="final" aria-hidden="true">This is final. You can't change your vote later.</p>
     </article>
 
     <article class="anthem rise" style="--d:4" data-n="2" data-dur="233"
@@ -209,6 +220,7 @@
       <div class="meta"><span class="time">0:00</span><span class="heard-mark">✓ Heard</span></div>
       <audio src="/anthem-2.mp3" preload="none"></audio>
       <button class="vote" type="button" aria-disabled="true">Vote for Anthem 2</button>
+      <p class="final" aria-hidden="true">This is final. You can't change your vote later.</p>
     </article>
   </div>
 
@@ -297,7 +309,7 @@
     statusEl.textContent =
       state.voted ? (state.already ? `You have already voted for Anthem ${state.voted}. Thank you.` : `Thank you. Your vote for Anthem ${state.voted} is in.`)
       : state.error ? state.error
-      : state.armed ? `Tap the button again to confirm Anthem ${state.armed}.`
+      : state.armed ? `This is final: you can't change your vote later. Tap the button again to confirm Anthem ${state.armed}.`
       : open ? 'You can vote now. Tap the button under the anthem you prefer.'
       : missing.length === 1 ? `Now play at least ${MIN_SECONDS} seconds of Anthem ${missing[0].n} to vote.`
       : `To vote, play at least ${MIN_SECONDS} seconds of each anthem.`;
