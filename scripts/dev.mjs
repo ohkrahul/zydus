@@ -1,11 +1,11 @@
-// Local stand-in for Vercel (vercel dev fails on this machine): serves public/, sends /api/* and /results to the
+// Local stand-in for Vercel (vercel dev fails on this machine): serves public/, sends /api/* and /poll-result to the
 // handlers. Votes go to the real database, so `npm run check` cleans up after itself. Usage: npm run dev [-- port]
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const api = { '/api/vote': await import('../api/vote.js'), '/api/results': await import('../api/results.js') };
-const rewrites = { '/': '/index.html', '/results': '/api/results' };
+const rewrites = { '/': '/index.html', '/poll-result': '/api/results', '/poll-results': '/api/results', '/results': '/api/results' };
 const types = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const root = path.resolve('public');
 const port = +process.argv[2] || 5190;
@@ -39,4 +39,4 @@ http.createServer(async (req, res) => {
     console.error(e);
     res.writeHead(500).end(String(e));
   }
-}).listen(port, () => console.log(`anthem poll on http://localhost:${port}  results: http://localhost:${port}/results?key=${process.env.RESULTS_KEY}`));
+}).listen(port, () => console.log(`anthem poll on http://localhost:${port}  results: http://localhost:${port}/poll-result`));

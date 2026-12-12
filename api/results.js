@@ -1,10 +1,8 @@
-// GET /results?key=… → the live poll board: who is ahead, the split, momentum, and how much of each song people heard.
-// RESULTS_KEY is a Vercel env var; the full link is what gets shared. The page refetches itself every 15 s.
-import crypto from 'node:crypto';
+// GET /poll-result → the live poll board: who is ahead, the split, momentum, and how much of each song people heard.
+// Open to anyone with the link (the user's call, 2026-12-12); old /results?key=… links still land here. Refetches every 15 s.
 import { neon } from '@neondatabase/serverless';
 
 const sql = neon(process.env.DATABASE_URL);
-const sameKey = (a, b) => !!b && a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const ist = (d, opts) => new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', ...opts });
 // "played to the end" = at least 90% of the song (3:11 and 3:53)
@@ -13,10 +11,7 @@ const FULL1 = 172, FULL2 = 210;
 // magenta does not. Labels on teal are near-black, on plum white, both above 4.5:1.
 const C1 = '#009da4', C2 = '#7d3a70';
 
-export async function GET(request) {
-  const key = new URL(request.url).searchParams.get('key') || '';
-  if (!sameKey(key, process.env.RESULTS_KEY)) return new Response('This link is not valid.', { status: 401 });
-
+export async function GET() {
   const [r] = await sql`select count(*)::int as total,
       count(*) filter (where choice = 1)::int as a1, count(*) filter (where choice = 2)::int as a2,
       coalesce(round(avg(heard1)), 0)::int as h1, coalesce(round(avg(heard2)), 0)::int as h2,
@@ -77,7 +72,7 @@ export async function GET(request) {
   <footer>
     <p>Poll link for the groups: <a href="/" target="_blank" rel="noopener">zydus-75-anthem.vercel.app</a>
       <button type="button" class="copy">Copy link</button></p>
-    <p>Keep this results link private: anyone who has it can see the count.</p>
+    <p>Don't post this results page in the voting groups: seeing the count can sway people who haven't voted yet.</p>
   </footer>
 </main>`;
 
