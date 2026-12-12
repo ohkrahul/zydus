@@ -86,9 +86,7 @@ export async function GET() {
   body { margin: 0; color: #f7e7f2; font: 500 16px/1.5 Exo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #2a0d26; }
   /* the sky sits on a fixed layer: background-attachment: fixed is ignored on phones */
   body::before { content: ''; position: fixed; inset: 0; z-index: -1;
-         background: radial-gradient(60rem 36rem at 100% 0%, #8e3f83 0%, transparent 62%),
-                     radial-gradient(46rem 34rem at 0% 100%, #4a1842 0%, transparent 62%),
-                     linear-gradient(180deg, #34102f 0%, #2a0d26 50%, #1f091c 100%); }
+         background: linear-gradient(180deg, #34102f 0%, #2a0d26 50%, #1f091c 100%); }
   main { max-width: 52rem; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; }
   .k { margin: 0; color: #f5b72e; font-weight: 650; }
