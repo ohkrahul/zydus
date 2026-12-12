@@ -107,9 +107,6 @@
 
   .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; color: var(--quiet); font-size: .9375rem; font-variant-numeric: tabular-nums; }
   .meta > * { white-space: nowrap; }
-  .heard-mark { opacity: 0; font-weight: 650; }
-  .anthem.heard .heard-mark { opacity: 1; color: var(--gold); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
-  @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 
   /* the vote panel: after both songs, one question and two big buttons, then Submit */
   .ballot { margin-top: 1rem; padding: 1.5rem 1.125rem; border-radius: 1.375rem; text-align: center;
@@ -123,8 +120,6 @@
   .ballot h2 { font: 750 clamp(1.3125rem, 5.8vw, 1.875rem)/1.2 var(--font); letter-spacing: -.01em; text-wrap: balance; }
   .hint { margin: .5rem auto 0; max-width: 30rem; min-height: 1.5em; color: var(--text); font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
   .hint:empty { min-height: 0; margin: 0; }
-  .hint.nudge { color: var(--gold); font-weight: 600; animation: nudge .45s; }
-  @keyframes nudge { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
   .hint.error { color: #ff9b8a; }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 34rem; margin: 1.25rem auto 0; }
   .choice { position: relative; display: block; }
@@ -246,7 +241,7 @@
       </div>
       <div class="wave"><div class="bars"></div><div class="bars on" aria-hidden="true"></div>
         <input type="range" min="0" max="192" step="1" value="0" aria-label="Anthem 1 position"></div>
-      <div class="meta"><span class="time">0:00 / 3:11</span><span class="heard-mark">✓ Heard</span></div>
+      <div class="meta"><span class="time">0:00 / 3:11</span></div>
       <audio src="/anthem-1.mp3" preload="none"></audio>
     </article>
 
@@ -261,7 +256,7 @@
       </div>
       <div class="wave"><div class="bars"></div><div class="bars on" aria-hidden="true"></div>
         <input type="range" min="0" max="233" step="1" value="0" aria-label="Anthem 2 position"></div>
-      <div class="meta"><span class="time">0:00 / 3:53</span><span class="heard-mark">✓ Heard</span></div>
+      <div class="meta"><span class="time">0:00 / 3:53</span></div>
       <audio src="/anthem-2.mp3" preload="none"></audio>
     </article>
   </div>
@@ -270,8 +265,8 @@
     <h2 id="ballot-q">Which anthem did you like more?</h2>
     <p class="hint" role="status" aria-live="polite" tabindex="-1"></p>
     <div class="choices" role="radiogroup" aria-labelledby="ballot-q">
-      <label class="choice"><input type="radio" name="choice" value="1" disabled><span>Anthem 1</span></label>
-      <label class="choice"><input type="radio" name="choice" value="2" disabled><span>Anthem 2</span></label>
+      <label class="choice"><input type="radio" name="choice" value="1"><span>Anthem 1</span></label>
+      <label class="choice"><input type="radio" name="choice" value="2"><span>Anthem 2</span></label>
     </div>
     <button class="submit" type="submit" disabled>Submit my vote</button>
     <p class="once"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
@@ -298,7 +293,6 @@
 </div>
 
 <script>
-  const MIN_SECONDS = 15; // each anthem must play this long before the vote opens; 0 drops the rule
   const poll = document.getElementById('poll');
   const ballot = document.getElementById('ballot');
   const hint = ballot.querySelector('.hint');
@@ -330,7 +324,6 @@
   });
 
   function render() {
-    const open = anthems.every((a) => a.heard >= MIN_SECONDS);
     poll.classList.toggle('voted', !!state.voted);
     for (const a of anthems) {
       const t = a.audio.currentTime || 0, p = Math.min(1, t / a.dur), playing = !a.audio.paused;
@@ -346,27 +339,23 @@
       a.range.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(a.dur)}`);
       a.time.textContent = `${mmss(t)} / ${mmss(a.dur)}`;
       a.el.classList.toggle('playing', playing);
-      a.el.classList.toggle('heard', a.heard >= MIN_SECONDS);
       a.el.classList.toggle('chosen', state.voted === a.n);
       a.play.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} Anthem ${a.n}`);
     }
 
-    ballot.classList.toggle('open', open && !state.voted);
+    ballot.classList.toggle('open', !state.voted);
     ballot.classList.toggle('picked', !!state.choice && !state.voted);
     for (const r of radios) {
-      r.disabled = !open || !!state.voted || state.sending;
+      r.disabled = !!state.voted || state.sending;
       r.checked = +r.value === (state.voted || state.choice);
     }
     submit.disabled = !state.choice || state.sending || !!state.voted;
     submit.setAttribute('aria-busy', String(state.sending));
     submit.textContent = state.sending ? 'Sending your vote…' : state.choice ? `Submit my vote for Anthem ${state.choice}` : 'Submit my vote';
-    const missing = anthems.filter((a) => a.heard < MIN_SECONDS);
     hint.classList.toggle('error', !!state.error);
     hint.textContent =
       state.voted ? (state.already ? `You have already voted for Anthem ${state.voted}. Thank you.` : `Thank you. Your vote for Anthem ${state.voted} is in.`)
       : state.error ? state.error
-      // no standing "listen first" line; it shows only after a tap on a locked button
-      : missing.length ? (state.nudged ? `Play ${missing.length === 2 ? 'both anthems' : `Anthem ${missing[0].n}`} for a few seconds first.` : '')
       : state.choice ? `You picked Anthem ${state.choice}. Tap "Submit my vote" to send it.`
       : 'Tap the anthem you liked more.';
   }
@@ -460,12 +449,6 @@
   }
 
   ballot.addEventListener('change', (e) => { state.choice = +e.target.value; state.error = ''; render(); });
-  // a tap on a locked choice gets its answer right above the buttons
-  ballot.addEventListener('click', (e) => {
-    if (!e.target.closest('.choice') || state.voted || !radios[0].disabled) return;
-    state.nudged = true; render();
-    hint.classList.remove('nudge'); void hint.offsetWidth; hint.classList.add('nudge');
-  });
   ballot.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!state.choice || state.voted || state.sending) return;
