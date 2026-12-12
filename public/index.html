@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#eef2ff">
+<meta name="theme-color" content="#1c120b">
 <title>Zydus at 75: choose our anthem</title>
 <meta property="og:title" content="Zydus at 75: choose our anthem">
 <meta property="og:description" content="Listen to two anthem options and vote for the one that best reflects the Zydus journey. Confidential: please don't share outside your group.">
@@ -12,37 +12,38 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/exo-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Diamond jubilee (75 years): sapphire for listening, gold for voting, on an icy sky. Both anthems look exactly alike: the page must not favour either. */
+  /* Dark espresso with cream text (the COO found the light page hard to read) and gold for everything you press. Both anthems look exactly alike: the page must not favour either. */
   @font-face { font-family: Exo; src: url(/fonts/exo-var.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
   :root {
-    --tint: #d5ddf8;        /* unplayed bars, locked buttons */
-    --ink: #141c45;         /* headings */
-    --text: #2a3052;
-    --quiet: #454b6b;
-    --blue: #3456e0;        /* played bars, play button */
-    --blue-ink: #2340b8;    /* blue dark enough for text and white-on-blue */
-    --gold: #f5b72e;        /* the vote, with ink text on it */
-    --gold-ink: #8f5a00;    /* gold dark enough for text on white */
+    --bg: #1c120b;          /* espresso */
+    --card: rgba(43, 28, 18, .94);
+    --line: rgba(255, 214, 160, .14);
+    --tint: #5b4431;        /* unplayed bars */
+    --ink: #fff4e3;         /* headings */
+    --text: #f3e6d3;        /* body, 13:1 on the cards */
+    --quiet: #d6c3a9;
+    --gold: #f5b72e;        /* play, progress, the buttons to press; also gold text (9:1) */
+    --cream: #fff1dc;       /* Submit, focus rings */
     --font: Exo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --ease: cubic-bezier(.2, .7, .2, 1);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #f6f8ff; color: var(--text); font: 500 1.0625rem/1.6 var(--font); overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 500 1.0625rem/1.6 var(--font); overflow-x: hidden; }
   main { position: relative; max-width: 66rem; margin: 0 auto;
          padding: max(1.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 2rem max(1.25rem, env(safe-area-inset-left)); }
   @media (min-width: 44rem) { main { padding: 2.25rem 1.25rem 3rem; } }
 
-  /* the sky: an icy blue-to-gold wash with sound ripples drifting out of the top corner */
+  /* the sky: a warm glow on espresso with sound ripples drifting out of the top corner */
   .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-         background: radial-gradient(60rem 36rem at 100% 0%, #dce4ff 0%, transparent 62%),
-                     radial-gradient(46rem 34rem at 0% 100%, #ffefc8 0%, transparent 62%),
-                     linear-gradient(180deg, #f2f5ff 0%, #fbfcff 50%, #fffaf0 100%); }
+         background: radial-gradient(60rem 36rem at 100% 0%, #4a2c16 0%, transparent 62%),
+                     radial-gradient(46rem 34rem at 0% 100%, #33200f 0%, transparent 62%),
+                     linear-gradient(180deg, #23160e 0%, #1c120b 50%, #170f09 100%); }
   .sky i { position: absolute; top: -20vmax; right: -20vmax; width: 80vmax; height: 80vmax; border-radius: 50%;
-           border: 1.5px solid rgba(52, 86, 224, .2); opacity: 0; animation: ripple 18s linear infinite; }
-  .sky i:nth-child(2) { animation-delay: -4.5s; border-color: rgba(224, 163, 32, .3); }
+           border: 1.5px solid rgba(245, 183, 46, .2); opacity: 0; animation: ripple 18s linear infinite; }
+  .sky i:nth-child(2) { animation-delay: -4.5s; border-color: rgba(255, 232, 200, .12); }
   .sky i:nth-child(3) { animation-delay: -9s; }
-  .sky i:nth-child(4) { animation-delay: -13.5s; border-color: rgba(224, 163, 32, .3); }
+  .sky i:nth-child(4) { animation-delay: -13.5s; border-color: rgba(255, 232, 200, .12); }
   @keyframes ripple { 0% { transform: scale(.12); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
 
   /* one load sequence: the words rise in, then the panels, then the waveforms grow */
@@ -50,19 +51,19 @@
   @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
 
   .byline { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .75rem; padding: .3rem .75rem .3rem .55rem; border-radius: 999px;
-             background: rgba(52, 86, 224, .1); color: var(--blue-ink); font-weight: 650; font-size: .9375rem; }
+             background: rgba(245, 183, 46, .14); color: var(--gold); font-weight: 650; font-size: .9375rem; }
   .byline svg { width: 1rem; height: 1rem; }
   h1 { margin: 0; color: var(--ink); font: 750 clamp(2rem, 8.4vw, 3.875rem)/1.06 var(--font); letter-spacing: -.02em; max-width: 14ch; }
   .intro { margin: .75rem 0 0; max-width: 40rem; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
   .anthems { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   .anthem { position: relative; min-width: 0; border-radius: 1.375rem; padding: 1.125rem 1rem 1rem;
-            background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-            border: 1px solid rgba(52, 86, 224, .16);
-            box-shadow: 0 1px 0 #fff inset, 0 14px 34px -22px rgba(20, 28, 69, .3);
+            background: var(--card); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            border: 1px solid var(--line);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 18px 40px -22px rgba(0, 0, 0, .6);
             transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s; }
-  .anthem.playing { transform: translateY(-4px); border-color: rgba(52, 86, 224, .5);
-                    box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(52, 86, 224, .6); }
-  .anthem.chosen { border-color: rgba(224, 163, 32, .5); box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(224, 163, 32, .55); }
+  .anthem.playing, .anthem.chosen { transform: translateY(-4px); border-color: rgba(245, 183, 46, .55);
+                    box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 26px 48px -24px rgba(245, 183, 46, .45); }
+  .anthem.chosen { transform: none; }
   @media (min-width: 44rem) {
     .anthems { gap: 1.25rem; margin-top: 1.75rem; }
     .anthem { padding: 1.75rem; border-radius: 1.5rem; }
@@ -71,15 +72,15 @@
   .head { display: flex; align-items: center; gap: .625rem; }
   h2 { margin: 0; color: var(--ink); font: 650 1.1875rem/1.1 var(--font); }
 
-  .play { position: relative; flex: none; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--blue); background: #fff;
-          color: var(--blue-ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .2s var(--ease), background .3s; }
+  .play { position: relative; flex: none; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--gold); background: transparent;
+          color: var(--gold); display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .2s var(--ease), background .3s; }
   .play:active { transform: scale(.92); }
   .play svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
   .play .pause, .anthem.playing .play .go { display: none; }
   .anthem.playing .play .pause { display: block; }
-  .anthem.playing .play { background: var(--blue-ink); border-color: var(--blue-ink); color: #fff; }
+  .anthem.playing .play { background: var(--gold); border-color: var(--gold); color: var(--bg); }
   /* while a song plays, rings leave the button, bigger when the music is louder (--level, from the waveform) */
-  .play::before, .play::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--blue);
+  .play::before, .play::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--gold);
                                 opacity: 0; pointer-events: none; }
   .anthem.playing .play::before { animation: emit 1.8s ease-out infinite; }
   .anthem.playing .play::after { animation: emit 1.8s ease-out .9s infinite; }
@@ -89,12 +90,12 @@
 
   /* the song's own waveform is the progress bar; the range input on top does seeking and the keyboard */
   .wave { position: relative; height: 3.5rem; margin: 1rem 0 .5rem; border-radius: .25rem; }
-  .wave:has(input:focus-visible) { outline: 2px solid var(--blue-ink); outline-offset: 4px; }
+  .wave:has(input:focus-visible) { outline: 2px solid var(--cream); outline-offset: 4px; }
   .bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; }
   .bars i { flex: 1; height: var(--h); background: var(--tint); border-radius: 2px;
             transition: transform .8s var(--ease) calc(400ms + var(--i) * 7ms); }
   .bars.on { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
-  .bars.on i { background: var(--blue); }
+  .bars.on i { background: var(--gold); }
   body:not(.ready) .bars i { transform: scaleY(.05); }
   body.settled .bars i { transition: transform .25s ease-out; }
   .bars i.now { transform: scaleY(1.35); }
@@ -105,66 +106,66 @@
   .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; color: var(--quiet); font-size: .9375rem; font-variant-numeric: tabular-nums; }
   .meta > * { white-space: nowrap; }
   .heard-mark { opacity: 0; font-weight: 650; }
-  .anthem.heard .heard-mark { opacity: 1; color: var(--blue-ink); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .anthem.heard .heard-mark { opacity: 1; color: var(--gold); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 
   /* the vote panel: after both songs, one question and two big buttons, then Submit */
   .ballot { margin-top: 1rem; padding: 1.5rem 1.125rem; border-radius: 1.375rem; text-align: center;
-            background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-            border: 1px solid rgba(52, 86, 224, .16); box-shadow: 0 1px 0 #fff inset, 0 14px 34px -22px rgba(20, 28, 69, .3);
+            background: var(--card); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 18px 40px -22px rgba(0, 0, 0, .6);
             transition: border-color .45s, box-shadow .45s; }
-  .ballot.open { border-color: rgba(52, 86, 224, .55); box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(52, 86, 224, .6); }
+  .ballot.open { border-color: rgba(245, 183, 46, .5); box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 26px 48px -24px rgba(245, 183, 46, .4); }
   @media (min-width: 44rem) {
     .ballot { margin-top: 1.25rem; padding: 1.5rem 2rem; border-radius: 1.5rem; }
   }
   .ballot h2 { font: 750 clamp(1.3125rem, 5.8vw, 1.875rem)/1.2 var(--font); letter-spacing: -.01em; text-wrap: balance; }
   .hint { margin: .5rem auto 0; max-width: 30rem; min-height: 1.5em; color: var(--text); font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
   .hint:empty { min-height: 0; margin: 0; }
-  .hint.nudge { color: var(--gold-ink); font-weight: 600; animation: nudge .45s; }
+  .hint.nudge { color: var(--gold); font-weight: 600; animation: nudge .45s; }
   @keyframes nudge { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-  .hint.error { color: #b3261e; }
+  .hint.error { color: #ff9b8a; }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 34rem; margin: 1.25rem auto 0; }
   .choice { position: relative; display: block; }
   .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .choice input:disabled { cursor: not-allowed; }
   .choice span { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 4rem; padding: .75rem;
-                 border-radius: 1.125rem; border: 2px solid transparent; background: #e6ebfa; color: #4a5478;
+                 border-radius: 1.125rem; border: 2px solid transparent; background: #3a2819; color: #d3bfa3;
                  font: 750 1.25rem/1.1 var(--font); white-space: nowrap; pointer-events: none;
                  transition: background .35s, color .35s, box-shadow .35s, transform .2s var(--ease), border-color .35s; }
   /* open: bright, filled, glowing, so it is obvious these are the buttons to press */
-  .ballot.open .choice span { background: linear-gradient(160deg, var(--blue), var(--blue-ink)); color: #fff;
-                              box-shadow: 0 12px 26px -12px rgba(52, 86, 224, .9); animation: glow 2.2s ease-in-out infinite; }
-  @keyframes glow { 50% { box-shadow: 0 14px 30px -10px rgba(52, 86, 224, .95), 0 0 0 7px rgba(52, 86, 224, .15); } }
+  .ballot.open .choice span { background: linear-gradient(160deg, #ffcb52, #eea414); color: var(--bg);
+                              box-shadow: 0 12px 26px -12px rgba(245, 183, 46, .8); animation: glow 2.2s ease-in-out infinite; }
+  @keyframes glow { 50% { box-shadow: 0 14px 30px -10px rgba(245, 183, 46, .9), 0 0 0 7px rgba(245, 183, 46, .16); } }
   .ballot.open .choice input:active + span { transform: scale(.96); }
-  .ballot .choice input:checked + span { background: var(--gold); color: var(--ink); transform: scale(1.03); animation: none;
-                                         box-shadow: 0 14px 30px -12px rgba(224, 163, 32, .9), 0 0 0 4px rgba(224, 163, 32, .2); }
+  .ballot .choice input:checked + span { background: var(--gold); color: var(--bg); transform: scale(1.03); animation: none;
+                                         box-shadow: 0 14px 30px -12px rgba(245, 183, 46, .9), 0 0 0 4px rgba(255, 241, 220, .55); }
   .choice input:checked + span::before { content: '✓'; }
-  .ballot.picked .choice input:not(:checked) + span { background: #fff; color: var(--blue-ink); border-color: var(--blue); box-shadow: none; animation: none; }
-  .voted .choice input:not(:checked) + span { background: #eef1fa; color: #5a6385; box-shadow: none; animation: none; }
-  .choice input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .ballot.picked .choice input:not(:checked) + span { background: transparent; color: var(--text); border-color: rgba(255, 241, 220, .45); box-shadow: none; animation: none; }
+  .voted .choice input:not(:checked) + span { background: #2f2016; color: #b8a286; box-shadow: none; animation: none; }
+  .choice input:focus-visible + span { outline: 3px solid var(--cream); outline-offset: 3px; }
   .submit { display: block; width: 100%; max-width: 34rem; min-height: 3.5rem; margin: 1rem auto 0; padding: .875rem 1.25rem;
-            border: 0; border-radius: 999px; background: var(--gold); color: var(--ink); font: 700 1.125rem/1.2 var(--font); cursor: pointer;
-            box-shadow: 0 14px 30px -14px rgba(224, 163, 32, .9); transition: background .3s, color .3s, box-shadow .3s; }
+            border: 0; border-radius: 999px; background: var(--cream); color: var(--bg); font: 700 1.125rem/1.2 var(--font); cursor: pointer;
+            box-shadow: 0 14px 30px -14px rgba(255, 241, 220, .6); transition: background .3s, color .3s, box-shadow .3s; }
   .submit:not(:disabled) { animation: throb 1.4s ease-in-out infinite; }
-  @keyframes throb { 50% { transform: scale(1.025); box-shadow: 0 14px 30px -14px rgba(224, 163, 32, .9), 0 0 0 .5rem rgba(224, 163, 32, .15); } }
-  .submit:disabled { background: #f3eee0; color: #6b5626; box-shadow: none; cursor: not-allowed; }
+  @keyframes throb { 50% { transform: scale(1.025); box-shadow: 0 14px 30px -14px rgba(255, 241, 220, .6), 0 0 0 .5rem rgba(255, 241, 220, .14); } }
+  .submit:disabled { background: #3a2819; color: #c9b293; box-shadow: none; cursor: not-allowed; }
   .submit[aria-busy="true"] { animation: none; opacity: .8; }
-  .once { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1rem 0 0; color: var(--gold-ink); font-size: .9375rem; line-height: 1.4; font-weight: 650; }
+  .once { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1rem 0 0; color: var(--gold); font-size: .9375rem; line-height: 1.4; font-weight: 650; }
   .once svg { width: 1rem; height: 1rem; flex: none; fill: currentColor; }
   .voted .submit, .voted .once { display: none; }
-  .voted .hint { color: var(--gold-ink); font: 700 clamp(1.25rem, 4.5vw, 1.5rem)/1.3 var(--font); }
+  .voted .hint { color: var(--gold); font: 700 clamp(1.25rem, 4.5vw, 1.5rem)/1.3 var(--font); }
 
-  button:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
+  button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
   footer { margin-top: 1.5rem; color: var(--quiet); font-size: .9375rem; line-height: 1.55; text-align: center; }
   footer p { margin: 0 auto; max-width: 38rem; }
 
   /* the vote moment: a flash from the button, a heart that pops and beats, confetti (canvas) over everything */
   .cheer { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1.5rem; cursor: pointer;
-           background: rgba(246, 248, 255, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+           background: rgba(22, 14, 8, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
            animation: fade .35s ease-out backwards; }
   .cheer[hidden] { display: none; }
   .cheer::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-                   background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(245, 183, 46, .45), rgba(52, 86, 224, .15) 35%, transparent 65%);
+                   background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(245, 183, 46, .45), rgba(255, 241, 220, .1) 35%, transparent 65%);
                    animation: flash 1.4s ease-out forwards; }
   @keyframes fade { from { opacity: 0; } }
   @keyframes flash { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
@@ -173,17 +174,17 @@
   .cheer-heart svg { position: relative; width: 100%; height: 100%; overflow: visible;
                      animation: heart-in .9s cubic-bezier(.3, 1.5, .5, 1) backwards, beat 1.2s ease-in-out .9s 3; }
   .cheer-heart::before, .cheer-heart::after { content: ''; position: absolute; inset: 10%; border-radius: 50%;
-                                              border: 3px solid var(--blue); animation: ring 1.6s ease-out .25s backwards; opacity: 0; }
-  .cheer-heart::after { border-color: #e0a320; animation-delay: .55s; }
+                                              border: 3px solid var(--gold); animation: ring 1.6s ease-out .25s backwards; opacity: 0; }
+  .cheer-heart::after { border-color: var(--cream); animation-delay: .55s; }
   @keyframes heart-in { from { transform: scale(0) rotate(-30deg); opacity: 0; } 60% { transform: scale(1.2) rotate(8deg); opacity: 1; } }
   @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.08); } }
   @keyframes ring { from { transform: scale(.6); opacity: .8; } to { transform: scale(2.4); opacity: 0; } }
   .cheer h2 { margin: 1.25rem 0 .25rem; font: 800 clamp(2.5rem, 12vw, 3.5rem)/1 var(--font); color: var(--ink); letter-spacing: -.02em;
               animation: rise .6s var(--ease) .35s backwards; }
   .cheer p { margin: .5rem 0 0; font-size: 1.125rem; text-wrap: balance; animation: rise .6s var(--ease) .5s backwards; }
-  .cheer p b { color: var(--gold-ink); }
+  .cheer p b { color: var(--gold); }
   .cheer button { margin-top: 1.75rem; min-height: 3rem; padding: .75rem 1.75rem; border-radius: 999px; border: 0; cursor: pointer;
-                  background: var(--blue-ink); color: #fff; font: 650 1rem/1.2 var(--font); animation: rise .6s var(--ease) .65s backwards; }
+                  background: var(--gold); color: var(--bg); font: 700 1rem/1.2 var(--font); animation: rise .6s var(--ease) .65s backwards; }
   .confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
 
   /* small phones (360 px and under): a notch smaller so nothing wraps awkwardly */
@@ -222,7 +223,7 @@
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <main id="poll">
-  <p class="byline rise"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#e0a320" d="M50 88C20 66 2 50 2 28 2 12 14 2 28 2c10 0 18 6 22 14C54 8 62 2 72 2c14 0 26 10 26 26 0 22-18 38-48 60z"/></svg>Zydus at 75</p>
+  <p class="byline rise"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#f5b72e" d="M50 88C20 66 2 50 2 28 2 12 14 2 28 2c10 0 18 6 22 14C54 8 62 2 72 2c14 0 26 10 26 26 0 22-18 38-48 60z"/></svg>Zydus at 75</p>
   <h1 class="rise" style="--d:1">Which anthem tells our story?</h1>
   <p class="intro rise" style="--d:2">As Zydus prepares to celebrate 75 years, we want to find the music that best captures our legacy,
     our milestones and where we are headed. Listen to both options and vote for the one that best reflects the spirit
@@ -366,7 +367,7 @@
   }
 
   // ---- the vote moment: flash, heart, buzz, confetti ----
-  const COLORS = ['#3456e0', '#f5b72e', '#8aa4ff', '#ffd978', '#2340b8', '#e0a320'];
+  const COLORS = ['#f5b72e', '#fff1dc', '#ffd978', '#ff9b6a', '#8fb4ff', '#e0a320'];
   let canvas, ctx, parts = [];
 
   function burst(x, y, angle, spread, count) {
