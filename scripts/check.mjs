@@ -7,7 +7,7 @@ import { neon } from '@neondatabase/serverless';
 const BASE = process.argv[2] || 'http://localhost:5190';
 const sql = neon(process.env.DATABASE_URL);
 const vote = (body) => fetch(`${BASE}/api/vote`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-const total = async () => +(await (await fetch(`${BASE}/results?key=${process.env.RESULTS_KEY}`)).text()).match(/data-total="(\d+)"/)[1];
+const total = async () => +(await (await fetch(`${BASE}/results?key=${process.env.RESULTS_KEY}`)).text()).match(/data-stamp="(\d+)-/)[1];
 
 const voter = crypto.randomUUID();
 try {
