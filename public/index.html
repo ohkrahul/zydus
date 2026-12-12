@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#eaf7f7">
+<meta name="theme-color" content="#eef2ff">
 <title>Zydus at 75: choose our anthem</title>
 <meta property="og:title" content="Zydus at 75: choose our anthem">
 <meta property="og:description" content="Listen to two anthem options and vote for the one that best reflects the Zydus journey. Confidential: please don't share outside your group.">
@@ -12,81 +12,74 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/exo-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Zydus's own palette (zyduslife.com): teal wordmark, magenta "Dedicated To Life", grey text, Exo type.
-     Teal is for listening, magenta for voting. Both anthems look exactly alike: the page must not favour either. */
+  /* Diamond jubilee (75 years): sapphire for listening, gold for voting, on an icy sky. Both anthems look exactly alike: the page must not favour either. */
   @font-face { font-family: Exo; src: url(/fonts/exo-var.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
   :root {
-    --tint: #c4e6e8;        /* unplayed bars, locked buttons */
-    --ink: #17363a;         /* headings */
-    --text: #4a4a4a;        /* Zydus body grey */
-    --quiet: #5f6566;
-    --teal: #009da4;        /* Zydus teal: played bars, play button */
-    --teal-ink: #007f85;    /* teal dark enough for text and white-on-teal */
-    --magenta: #a04a8e;     /* Zydus magenta, deepened for white text: the vote */
+    --tint: #d5ddf8;        /* unplayed bars, locked buttons */
+    --ink: #141c45;         /* headings */
+    --text: #2a3052;
+    --quiet: #454b6b;
+    --blue: #3456e0;        /* played bars, play button */
+    --blue-ink: #2340b8;    /* blue dark enough for text and white-on-blue */
+    --gold: #f5b72e;        /* the vote, with ink text on it */
+    --gold-ink: #8f5a00;    /* gold dark enough for text on white */
     --font: Exo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --ease: cubic-bezier(.2, .7, .2, 1);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #f7fcfc; color: var(--text); font: 400 1.0625rem/1.6 var(--font); overflow-x: hidden; }
+  body { margin: 0; background: #f6f8ff; color: var(--text); font: 500 1.0625rem/1.6 var(--font); overflow-x: hidden; }
   main { position: relative; max-width: 66rem; margin: 0 auto;
-         padding: max(2.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 3rem max(1.25rem, env(safe-area-inset-left)); }
+         padding: max(1.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 2rem max(1.25rem, env(safe-area-inset-left)); }
+  @media (min-width: 44rem) { main { padding: 2.25rem 1.25rem 3rem; } }
 
-  /* the sky: a light teal-to-blush wash with sound ripples drifting out of the top corner */
+  /* the sky: an icy blue-to-gold wash with sound ripples drifting out of the top corner */
   .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-         background: radial-gradient(60rem 36rem at 100% 0%, #d3eff0 0%, transparent 62%),
-                     radial-gradient(46rem 34rem at 0% 100%, #f6e1f0 0%, transparent 62%),
-                     linear-gradient(180deg, #f1fafa 0%, #fbfefe 50%, #fdf7fb 100%); }
+         background: radial-gradient(60rem 36rem at 100% 0%, #dce4ff 0%, transparent 62%),
+                     radial-gradient(46rem 34rem at 0% 100%, #ffefc8 0%, transparent 62%),
+                     linear-gradient(180deg, #f2f5ff 0%, #fbfcff 50%, #fffaf0 100%); }
   .sky i { position: absolute; top: -20vmax; right: -20vmax; width: 80vmax; height: 80vmax; border-radius: 50%;
-           border: 1.5px solid rgba(0, 157, 164, .2); opacity: 0; animation: ripple 18s linear infinite; }
-  .sky i:nth-child(2) { animation-delay: -4.5s; border-color: rgba(179, 85, 159, .16); }
+           border: 1.5px solid rgba(52, 86, 224, .2); opacity: 0; animation: ripple 18s linear infinite; }
+  .sky i:nth-child(2) { animation-delay: -4.5s; border-color: rgba(224, 163, 32, .3); }
   .sky i:nth-child(3) { animation-delay: -9s; }
-  .sky i:nth-child(4) { animation-delay: -13.5s; border-color: rgba(179, 85, 159, .16); }
+  .sky i:nth-child(4) { animation-delay: -13.5s; border-color: rgba(224, 163, 32, .3); }
   @keyframes ripple { 0% { transform: scale(.12); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
 
   /* one load sequence: the words rise in, then the panels, then the waveforms grow */
   .rise { animation: rise .8s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 110ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
 
-  .byline { margin: 0 0 .5rem; color: var(--teal-ink); font-weight: 650; font-size: 1rem; }
-  h1 { margin: 0; color: var(--ink); font: 750 clamp(2.125rem, 7.5vw, 3.875rem)/1.04 var(--font); letter-spacing: -.02em; max-width: 14ch; }
-  .intro { margin: 1rem 0 0; max-width: 38rem; }
-  /* one vote per person: said up front, and again on the confirm tap */
-  .once { display: inline-flex; align-items: center; gap: .625rem; margin: 1rem 0 0; padding: .625rem 1rem; border-radius: 1rem;
-          background: rgba(160, 74, 142, .07); border: 1px solid rgba(160, 74, 142, .25); color: var(--magenta);
-          font-weight: 600; font-size: .9375rem; line-height: 1.4; }
-  .once svg { width: 1.125rem; height: 1.125rem; flex: none; fill: currentColor; }
-  .voted .once { display: none; }
-  .final { display: none; margin: .625rem 0 0; text-align: center; color: var(--magenta); font-size: .875rem; font-weight: 600; }
-  .vote.armed + .final { display: block; animation: pop .35s ease-out; }
-
-  .anthems { margin-top: 2rem; display: grid; gap: 1rem; }
-  .anthem { position: relative; border-radius: 1.5rem; padding: 1.5rem 1.25rem;
-            background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-            border: 1px solid rgba(0, 157, 164, .16);
-            box-shadow: 0 1px 0 #fff inset, 0 14px 34px -22px rgba(23, 54, 58, .3);
+  .byline { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .75rem; padding: .3rem .75rem .3rem .55rem; border-radius: 999px;
+             background: rgba(52, 86, 224, .1); color: var(--blue-ink); font-weight: 650; font-size: .9375rem; }
+  .byline svg { width: 1rem; height: 1rem; }
+  h1 { margin: 0; color: var(--ink); font: 750 clamp(2rem, 8.4vw, 3.875rem)/1.06 var(--font); letter-spacing: -.02em; max-width: 14ch; }
+  .intro { margin: .75rem 0 0; max-width: 40rem; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+  .anthems { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .anthem { position: relative; min-width: 0; border-radius: 1.375rem; padding: 1.125rem 1rem 1rem;
+            background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+            border: 1px solid rgba(52, 86, 224, .16);
+            box-shadow: 0 1px 0 #fff inset, 0 14px 34px -22px rgba(20, 28, 69, .3);
             transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s; }
-  .anthem.playing { transform: translateY(-4px); border-color: rgba(0, 157, 164, .5);
-                    box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(0, 157, 164, .6); }
-  .anthem.chosen { border-color: rgba(160, 74, 142, .5); box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(160, 74, 142, .55); }
+  .anthem.playing { transform: translateY(-4px); border-color: rgba(52, 86, 224, .5);
+                    box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(52, 86, 224, .6); }
+  .anthem.chosen { border-color: rgba(224, 163, 32, .5); box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(224, 163, 32, .55); }
   @media (min-width: 44rem) {
-    .anthems { grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
-    .anthem { padding: 1.75rem; }
+    .anthems { gap: 1.25rem; margin-top: 1.75rem; }
+    .anthem { padding: 1.75rem; border-radius: 1.5rem; }
   }
 
-  .head { display: flex; align-items: center; gap: .875rem; }
-  h2 { margin: 0; color: var(--ink); font: 650 1.375rem/1.1 var(--font); }
-  .len { margin-left: auto; color: var(--quiet); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .head { display: flex; align-items: center; gap: .625rem; }
+  h2 { margin: 0; color: var(--ink); font: 650 1.1875rem/1.1 var(--font); }
 
-  .play { position: relative; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 2px solid var(--teal); background: #fff;
-          color: var(--teal-ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .2s var(--ease), background .3s; }
+  .play { position: relative; flex: none; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--blue); background: #fff;
+          color: var(--blue-ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .2s var(--ease), background .3s; }
   .play:active { transform: scale(.92); }
   .play svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
   .play .pause, .anthem.playing .play .go { display: none; }
   .anthem.playing .play .pause { display: block; }
-  .anthem.playing .play { background: var(--teal-ink); border-color: var(--teal-ink); color: #fff; }
+  .anthem.playing .play { background: var(--blue-ink); border-color: var(--blue-ink); color: #fff; }
   /* while a song plays, rings leave the button, bigger when the music is louder (--level, from the waveform) */
-  .play::before, .play::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--teal);
+  .play::before, .play::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--blue);
                                 opacity: 0; pointer-events: none; }
   .anthem.playing .play::before { animation: emit 1.8s ease-out infinite; }
   .anthem.playing .play::after { animation: emit 1.8s ease-out .9s infinite; }
@@ -95,57 +88,83 @@
   @keyframes breathe { to { opacity: .45; } }
 
   /* the song's own waveform is the progress bar; the range input on top does seeking and the keyboard */
-  .wave { position: relative; height: 4rem; margin: 1.25rem 0 .5rem; border-radius: .25rem; }
-  .wave:has(input:focus-visible) { outline: 2px solid var(--teal-ink); outline-offset: 4px; }
+  .wave { position: relative; height: 3.5rem; margin: 1rem 0 .5rem; border-radius: .25rem; }
+  .wave:has(input:focus-visible) { outline: 2px solid var(--blue-ink); outline-offset: 4px; }
   .bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; }
   .bars i { flex: 1; height: var(--h); background: var(--tint); border-radius: 2px;
             transition: transform .8s var(--ease) calc(400ms + var(--i) * 7ms); }
   .bars.on { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
-  .bars.on i { background: var(--teal); }
+  .bars.on i { background: var(--blue); }
   body:not(.ready) .bars i { transform: scaleY(.05); }
   body.settled .bars i { transition: transform .25s ease-out; }
   .bars i.now { transform: scaleY(1.35); }
   .wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  @media (max-width: 22rem) { .bars { gap: 1px; } }
+  /* half-width cards on phones: every other bar, so the bars stay thick enough to read */
+  @media (max-width: 43.99rem) { .bars { gap: 1.5px; } .bars i:nth-child(even) { display: none; } }
 
-  .meta { display: flex; justify-content: space-between; color: var(--quiet); font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; color: var(--quiet); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .meta > * { white-space: nowrap; }
   .heard-mark { opacity: 0; font-weight: 650; }
-  .anthem.heard .heard-mark { opacity: 1; color: var(--teal-ink); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .anthem.heard .heard-mark { opacity: 1; color: var(--blue-ink); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 
-  .vote { position: relative; overflow: hidden; width: 100%; min-height: 3.25rem; margin-top: 1.25rem; border-radius: 999px;
-          border: 2px solid var(--tint); background: #fff; color: var(--quiet); font: 650 1rem/1.2 var(--font); cursor: pointer;
-          padding: .75rem 1rem; transition: transform .2s var(--ease), background .3s, color .3s, border-color .3s; }
-  .vote:active { transform: scale(.97); }
-  .open .vote { border-color: var(--teal-ink); color: var(--teal-ink); }
-  /* when voting opens, a light sweeps across both buttons twice */
-  .open .vote::after { content: ''; position: absolute; inset: 0; transform: translateX(-110%);
-                       background: linear-gradient(100deg, transparent 25%, rgba(0, 157, 164, .22) 50%, transparent 75%);
-                       animation: shine 1.3s .15s ease-out 2; }
-  @keyframes shine { to { transform: translateX(110%); } }
-  .vote.armed, .vote.mine { background: var(--magenta); border-color: var(--magenta); color: #fff; }
-  .vote.armed { animation: throb 1s ease-in-out infinite; }
-  @keyframes throb { 50% { transform: scale(1.03); box-shadow: 0 0 0 .5rem rgba(160, 74, 142, .16); } }
-  .vote.mine { animation: boom .7s cubic-bezier(.3, 1.6, .5, 1); }
-  @keyframes boom { 30% { transform: scale(1.12); } }
-  .voted .vote:not(.mine) { visibility: hidden; }
-  .vote[aria-busy="true"] { opacity: .75; }
+  /* the vote panel: after both songs, one question and two big buttons, then Submit */
+  .ballot { margin-top: 1rem; padding: 1.5rem 1.125rem; border-radius: 1.375rem; text-align: center;
+            background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+            border: 1px solid rgba(52, 86, 224, .16); box-shadow: 0 1px 0 #fff inset, 0 14px 34px -22px rgba(20, 28, 69, .3);
+            transition: border-color .45s, box-shadow .45s; }
+  .ballot.open { border-color: rgba(52, 86, 224, .55); box-shadow: 0 1px 0 #fff inset, 0 26px 48px -24px rgba(52, 86, 224, .6); }
+  @media (min-width: 44rem) {
+    .ballot { margin-top: 1.25rem; padding: 1.5rem 2rem; border-radius: 1.5rem; }
+  }
+  .ballot h2 { font: 750 clamp(1.3125rem, 5.8vw, 1.875rem)/1.2 var(--font); letter-spacing: -.01em; text-wrap: balance; }
+  .hint { margin: .5rem auto 0; max-width: 30rem; min-height: 1.5em; color: var(--text); font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
+  .hint:empty { min-height: 0; margin: 0; }
+  .hint.nudge { color: var(--gold-ink); font-weight: 600; animation: nudge .45s; }
+  @keyframes nudge { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .hint.error { color: #b3261e; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 34rem; margin: 1.25rem auto 0; }
+  .choice { position: relative; display: block; }
+  .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .choice input:disabled { cursor: not-allowed; }
+  .choice span { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 4rem; padding: .75rem;
+                 border-radius: 1.125rem; border: 2px solid transparent; background: #e6ebfa; color: #4a5478;
+                 font: 750 1.25rem/1.1 var(--font); white-space: nowrap; pointer-events: none;
+                 transition: background .35s, color .35s, box-shadow .35s, transform .2s var(--ease), border-color .35s; }
+  /* open: bright, filled, glowing, so it is obvious these are the buttons to press */
+  .ballot.open .choice span { background: linear-gradient(160deg, var(--blue), var(--blue-ink)); color: #fff;
+                              box-shadow: 0 12px 26px -12px rgba(52, 86, 224, .9); animation: glow 2.2s ease-in-out infinite; }
+  @keyframes glow { 50% { box-shadow: 0 14px 30px -10px rgba(52, 86, 224, .95), 0 0 0 7px rgba(52, 86, 224, .15); } }
+  .ballot.open .choice input:active + span { transform: scale(.96); }
+  .ballot .choice input:checked + span { background: var(--gold); color: var(--ink); transform: scale(1.03); animation: none;
+                                         box-shadow: 0 14px 30px -12px rgba(224, 163, 32, .9), 0 0 0 4px rgba(224, 163, 32, .2); }
+  .choice input:checked + span::before { content: '✓'; }
+  .ballot.picked .choice input:not(:checked) + span { background: #fff; color: var(--blue-ink); border-color: var(--blue); box-shadow: none; animation: none; }
+  .voted .choice input:not(:checked) + span { background: #eef1fa; color: #5a6385; box-shadow: none; animation: none; }
+  .choice input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .submit { display: block; width: 100%; max-width: 34rem; min-height: 3.5rem; margin: 1rem auto 0; padding: .875rem 1.25rem;
+            border: 0; border-radius: 999px; background: var(--gold); color: var(--ink); font: 700 1.125rem/1.2 var(--font); cursor: pointer;
+            box-shadow: 0 14px 30px -14px rgba(224, 163, 32, .9); transition: background .3s, color .3s, box-shadow .3s; }
+  .submit:not(:disabled) { animation: throb 1.4s ease-in-out infinite; }
+  @keyframes throb { 50% { transform: scale(1.025); box-shadow: 0 14px 30px -14px rgba(224, 163, 32, .9), 0 0 0 .5rem rgba(224, 163, 32, .15); } }
+  .submit:disabled { background: #f3eee0; color: #6b5626; box-shadow: none; cursor: not-allowed; }
+  .submit[aria-busy="true"] { animation: none; opacity: .8; }
+  .once { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1rem 0 0; color: var(--gold-ink); font-size: .9375rem; line-height: 1.4; font-weight: 650; }
+  .once svg { width: 1rem; height: 1rem; flex: none; fill: currentColor; }
+  .voted .submit, .voted .once { display: none; }
+  .voted .hint { color: var(--gold-ink); font: 700 clamp(1.25rem, 4.5vw, 1.5rem)/1.3 var(--font); }
 
-  button:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; }
-
-  .status { margin: 1.25rem 0 0; min-height: 3.2em; font-size: 1rem; color: var(--ink); }
-  .voted .status { font: 650 clamp(1.25rem, 4.5vw, 1.625rem)/1.3 var(--font); color: var(--magenta); }
-  .status.error { color: #b3261e; }
-  footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(0, 157, 164, .16); color: var(--quiet); font-size: .875rem; }
-  footer p { margin: 0 0 .5rem; max-width: 38rem; }
+  button:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
+  footer { margin-top: 1.5rem; color: var(--quiet); font-size: .9375rem; line-height: 1.55; text-align: center; }
+  footer p { margin: 0 auto; max-width: 38rem; }
 
   /* the vote moment: a flash from the button, a heart that pops and beats, confetti (canvas) over everything */
   .cheer { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1.5rem; cursor: pointer;
-           background: rgba(247, 252, 252, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+           background: rgba(246, 248, 255, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
            animation: fade .35s ease-out backwards; }
   .cheer[hidden] { display: none; }
   .cheer::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-                   background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(179, 85, 159, .4), rgba(0, 157, 164, .15) 35%, transparent 65%);
+                   background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(245, 183, 46, .45), rgba(52, 86, 224, .15) 35%, transparent 65%);
                    animation: flash 1.4s ease-out forwards; }
   @keyframes fade { from { opacity: 0; } }
   @keyframes flash { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
@@ -154,18 +173,44 @@
   .cheer-heart svg { position: relative; width: 100%; height: 100%; overflow: visible;
                      animation: heart-in .9s cubic-bezier(.3, 1.5, .5, 1) backwards, beat 1.2s ease-in-out .9s 3; }
   .cheer-heart::before, .cheer-heart::after { content: ''; position: absolute; inset: 10%; border-radius: 50%;
-                                              border: 3px solid var(--teal); animation: ring 1.6s ease-out .25s backwards; opacity: 0; }
-  .cheer-heart::after { border-color: #b3559f; animation-delay: .55s; }
+                                              border: 3px solid var(--blue); animation: ring 1.6s ease-out .25s backwards; opacity: 0; }
+  .cheer-heart::after { border-color: #e0a320; animation-delay: .55s; }
   @keyframes heart-in { from { transform: scale(0) rotate(-30deg); opacity: 0; } 60% { transform: scale(1.2) rotate(8deg); opacity: 1; } }
   @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.08); } }
   @keyframes ring { from { transform: scale(.6); opacity: .8; } to { transform: scale(2.4); opacity: 0; } }
   .cheer h2 { margin: 1.25rem 0 .25rem; font: 800 clamp(2.5rem, 12vw, 3.5rem)/1 var(--font); color: var(--ink); letter-spacing: -.02em;
               animation: rise .6s var(--ease) .35s backwards; }
   .cheer p { margin: .5rem 0 0; font-size: 1.125rem; text-wrap: balance; animation: rise .6s var(--ease) .5s backwards; }
-  .cheer p b { color: var(--magenta); }
+  .cheer p b { color: var(--gold-ink); }
   .cheer button { margin-top: 1.75rem; min-height: 3rem; padding: .75rem 1.75rem; border-radius: 999px; border: 0; cursor: pointer;
-                  background: var(--teal-ink); color: #fff; font: 650 1rem/1.2 var(--font); animation: rise .6s var(--ease) .65s backwards; }
+                  background: var(--blue-ink); color: #fff; font: 650 1rem/1.2 var(--font); animation: rise .6s var(--ease) .65s backwards; }
   .confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+
+  /* small phones (360 px and under): a notch smaller so nothing wraps awkwardly */
+  @media (max-width: 23.5rem) {
+    main { padding-left: 1rem; padding-right: 1rem; }
+    .choice span { font-size: 1.0625rem; padding: .75rem .5rem; }
+    .submit { font-size: 1rem; padding-left: .75rem; padding-right: .75rem; }
+    .anthem { padding: 1rem .75rem .875rem; }
+    .head { gap: .5rem; }
+    .play { width: 2.625rem; height: 2.625rem; }
+    h2 { font-size: 1.0625rem; }
+    .meta { font-size: .875rem; }
+  }
+  .head h2 { white-space: nowrap; }
+
+  @media (min-width: 44rem) {
+    main { padding-top: 2.25rem; }
+    h1 { max-width: none; font-size: clamp(2.25rem, 4.2vw, 3rem); }
+    .anthem { padding: 1.625rem; }
+    .head { gap: .875rem; }
+    h2 { font-size: 1.375rem; }
+    .play { width: 3.25rem; height: 3.25rem; }
+    .wave { height: 3.5rem; margin: 1rem 0 .5rem; }
+    .meta { font-size: 1rem; }
+    .choice span { min-height: 4.5rem; font-size: 1.25rem; }
+    .submit { min-height: 3.5rem; font-size: 1.125rem; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -177,17 +222,14 @@
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <main id="poll">
-  <p class="byline rise">Zydus at 75</p>
+  <p class="byline rise"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#e0a320" d="M50 88C20 66 2 50 2 28 2 12 14 2 28 2c10 0 18 6 22 14C54 8 62 2 72 2c14 0 26 10 26 26 0 22-18 38-48 60z"/></svg>Zydus at 75</p>
   <h1 class="rise" style="--d:1">Which anthem tells our story?</h1>
   <p class="intro rise" style="--d:2">As Zydus prepares to celebrate 75 years, we want to find the music that best captures our legacy,
     our milestones and where we are headed. Listen to both options and vote for the one that best reflects the spirit
     and journey of Zydus.</p>
-  <p class="once rise" style="--d:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
-    You can vote only once, so listen to both anthems before you choose.</p>
-
   <div class="anthems">
     <!-- data-peaks: scripts/peaks.mjs. Both anthems are styled the same on purpose: the page must not favour either. -->
-    <article class="anthem rise" style="--d:3" data-n="1" data-dur="192"
+    <article class="anthem rise" style="--d:3" data-n="1" data-dur="191.7"
       data-peaks="12,24,46,63,64,65,69,67,61,69,62,67,69,66,62,66,64,61,67,73,90,76,71,74,81,81,75,76,68,78,73,72,62,60,68,62,52,66,59,52,69,52,81,76,87,79,74,87,73,75,90,91,89,90,93,91,100,89,78,89,87,97,96,82,55,16,17,20,49,33,44,20">
       <div class="head">
         <button class="play" type="button" aria-label="Play Anthem 1">
@@ -195,17 +237,14 @@
           <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
         </button>
         <h2>Anthem 1</h2>
-        <span class="len">3:11</span>
       </div>
       <div class="wave"><div class="bars"></div><div class="bars on" aria-hidden="true"></div>
         <input type="range" min="0" max="192" step="1" value="0" aria-label="Anthem 1 position"></div>
-      <div class="meta"><span class="time">0:00</span><span class="heard-mark">✓ Heard</span></div>
+      <div class="meta"><span class="time">0:00 / 3:11</span><span class="heard-mark">✓ Heard</span></div>
       <audio src="/anthem-1.mp3" preload="none"></audio>
-      <button class="vote" type="button" aria-disabled="true">Vote for Anthem 1</button>
-      <p class="final" aria-hidden="true">This is final. You can't change your vote later.</p>
     </article>
 
-    <article class="anthem rise" style="--d:4" data-n="2" data-dur="233"
+    <article class="anthem rise" style="--d:4" data-n="2" data-dur="233.2"
       data-peaks="33,48,50,56,65,76,84,81,84,82,87,84,83,85,84,86,76,83,76,82,87,84,90,88,91,90,90,95,83,89,85,75,80,82,89,85,89,91,91,85,90,85,90,95,85,82,85,81,99,84,83,81,81,95,91,91,91,90,99,91,88,92,86,100,96,82,83,85,92,96,33,12">
       <div class="head">
         <button class="play" type="button" aria-label="Play Anthem 2">
@@ -213,22 +252,28 @@
           <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
         </button>
         <h2>Anthem 2</h2>
-        <span class="len">3:53</span>
       </div>
       <div class="wave"><div class="bars"></div><div class="bars on" aria-hidden="true"></div>
         <input type="range" min="0" max="233" step="1" value="0" aria-label="Anthem 2 position"></div>
-      <div class="meta"><span class="time">0:00</span><span class="heard-mark">✓ Heard</span></div>
+      <div class="meta"><span class="time">0:00 / 3:53</span><span class="heard-mark">✓ Heard</span></div>
       <audio src="/anthem-2.mp3" preload="none"></audio>
-      <button class="vote" type="button" aria-disabled="true">Vote for Anthem 2</button>
-      <p class="final" aria-hidden="true">This is final. You can't change your vote later.</p>
     </article>
   </div>
 
-  <p class="status rise" style="--d:5" role="status" aria-live="polite"></p>
+  <form class="ballot rise" style="--d:5" id="ballot" aria-labelledby="ballot-q">
+    <h2 id="ballot-q">Which anthem did you like more?</h2>
+    <p class="hint" role="status" aria-live="polite" tabindex="-1"></p>
+    <div class="choices" role="radiogroup" aria-labelledby="ballot-q">
+      <label class="choice"><input type="radio" name="choice" value="1" disabled><span>Anthem 1</span></label>
+      <label class="choice"><input type="radio" name="choice" value="2" disabled><span>Anthem 2</span></label>
+    </div>
+    <button class="submit" type="submit" disabled>Submit my vote</button>
+    <p class="once"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+      You can vote only once. Your vote can't be changed after you submit.</p>
+  </form>
 
   <footer class="rise" style="--d:5">
-    <p>This exercise is confidential. Please don't share the options or this link outside your group.</p>
-    <p>Thank you for taking a moment to take part.</p>
+    <p>Confidential: please don't share the options or this link outside your group. Thank you for taking part.</p>
   </footer>
 </main>
 
@@ -236,20 +281,23 @@
   <div class="cheer-card">
     <div class="cheer-heart" aria-hidden="true">
       <svg viewBox="0 0 100 92"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#b3559f"/><stop offset="1" stop-color="#009da4"/></linearGradient></defs>
+        <stop offset="0" stop-color="#ffd458"/><stop offset="1" stop-color="#e09a12"/></linearGradient></defs>
         <path fill="url(#hg)" d="M50 88C20 66 2 50 2 28 2 12 14 2 28 2c10 0 18 6 22 14C54 8 62 2 72 2c14 0 26 10 26 26 0 22-18 38-48 60z"/></svg>
     </div>
     <h2 id="cheer-title">Thank you!</h2>
     <p>Your vote for <b class="cheer-choice">Anthem 1</b> is in.</p>
     <p>You've helped choose the sound of Zydus&nbsp;at&nbsp;75.</p>
-    <button type="button">Back to the anthems</button>
+    <button type="button">Done</button>
   </div>
 </div>
 
 <script>
   const MIN_SECONDS = 15; // each anthem must play this long before the vote opens; 0 drops the rule
   const poll = document.getElementById('poll');
-  const statusEl = poll.querySelector('.status');
+  const ballot = document.getElementById('ballot');
+  const hint = ballot.querySelector('.hint');
+  const submit = ballot.querySelector('.submit');
+  const radios = [...ballot.querySelectorAll('input[name="choice"]')];
   const cheer = document.getElementById('cheer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -262,13 +310,12 @@
   const voter = store.get('voter') || crypto.randomUUID();
   store.set('voter', voter);
 
-  const state = { voted: +store.get('vote') || 0, already: !!store.get('vote'), armed: 0, sending: false, error: '', nudge: 0 };
-  let disarm;
+  const state = { voted: +store.get('vote') || 0, already: !!store.get('vote'), choice: 0, sending: false, error: '' };
 
   const anthems = [...poll.querySelectorAll('.anthem')].map((el) => {
     const peaks = el.dataset.peaks.split(',').map(Number);
     const a = { el, n: +el.dataset.n, audio: el.querySelector('audio'), range: el.querySelector('input'),
-                play: el.querySelector('.play'), vote: el.querySelector('.vote'), time: el.querySelector('.time'),
+                play: el.querySelector('.play'), time: el.querySelector('.time'),
                 dur: +el.dataset.dur, heard: 0, last: 0, peaks, now: -1 };
     const bars = peaks.map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join('');
     el.querySelectorAll('.bars').forEach((b) => (b.innerHTML = bars));
@@ -291,32 +338,35 @@
       }
       a.range.value = Math.floor(t);
       a.range.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(a.dur)}`);
-      a.time.textContent = t ? `${mmss(t)} / ${mmss(a.dur)}` : '0:00';
+      a.time.textContent = `${mmss(t)} / ${mmss(a.dur)}`;
       a.el.classList.toggle('playing', playing);
       a.el.classList.toggle('heard', a.heard >= MIN_SECONDS);
-      a.el.classList.toggle('open', open && !state.voted);
       a.el.classList.toggle('chosen', state.voted === a.n);
       a.play.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} Anthem ${a.n}`);
-      const mine = state.voted === a.n, armed = state.armed === a.n;
-      a.vote.classList.toggle('mine', mine);
-      a.vote.classList.toggle('armed', armed && !state.sending);
-      a.vote.setAttribute('aria-disabled', String(!open || !!state.voted || state.sending));
-      a.vote.setAttribute('aria-busy', String(state.sending && armed));
-      a.vote.textContent = mine ? 'Your vote' : state.nudge === a.n ? 'Play both anthems first' : armed ? (state.sending ? 'Sending your vote…' : `Tap again to vote for Anthem ${a.n}`) : `Vote for Anthem ${a.n}`;
     }
+
+    ballot.classList.toggle('open', open && !state.voted);
+    ballot.classList.toggle('picked', !!state.choice && !state.voted);
+    for (const r of radios) {
+      r.disabled = !open || !!state.voted || state.sending;
+      r.checked = +r.value === (state.voted || state.choice);
+    }
+    submit.disabled = !state.choice || state.sending || !!state.voted;
+    submit.setAttribute('aria-busy', String(state.sending));
+    submit.textContent = state.sending ? 'Sending your vote…' : state.choice ? `Submit my vote for Anthem ${state.choice}` : 'Submit my vote';
     const missing = anthems.filter((a) => a.heard < MIN_SECONDS);
-    statusEl.classList.toggle('error', !!state.error);
-    statusEl.textContent =
+    hint.classList.toggle('error', !!state.error);
+    hint.textContent =
       state.voted ? (state.already ? `You have already voted for Anthem ${state.voted}. Thank you.` : `Thank you. Your vote for Anthem ${state.voted} is in.`)
       : state.error ? state.error
-      : state.armed ? `This is final: you can't change your vote later. Tap the button again to confirm Anthem ${state.armed}.`
-      : open ? 'You can vote now. Tap the button under the anthem you prefer.'
-      : missing.length === 1 ? `Now play at least ${MIN_SECONDS} seconds of Anthem ${missing[0].n} to vote.`
-      : `To vote, play at least ${MIN_SECONDS} seconds of each anthem.`;
+      // no standing "listen first" line; it shows only after a tap on a locked button
+      : missing.length ? (state.nudged ? `Play ${missing.length === 2 ? 'both anthems' : `Anthem ${missing[0].n}`} for a few seconds first.` : '')
+      : state.choice ? `You picked Anthem ${state.choice}. Tap "Submit my vote" to send it.`
+      : 'Tap the anthem you liked more.';
   }
 
   // ---- the vote moment: flash, heart, buzz, confetti ----
-  const COLORS = ['#009da4', '#b3559f', '#5bc3be', '#e7a6d6', '#007f85', '#f2c14e'];
+  const COLORS = ['#3456e0', '#f5b72e', '#8aa4ff', '#ffd978', '#2340b8', '#e0a320'];
   let canvas, ctx, parts = [];
 
   function burst(x, y, angle, spread, count) {
@@ -360,11 +410,11 @@
     else { canvas.remove(); canvas = null; }
   }
 
-  function celebrate(a) {
-    const r = a.vote.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  function celebrate(n, r) {
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
     cheer.style.setProperty('--x', `${x}px`);
     cheer.style.setProperty('--y', `${y}px`);
-    cheer.querySelector('.cheer-choice').textContent = `Anthem ${a.n}`;
+    cheer.querySelector('.cheer-choice').textContent = `Anthem ${n}`;
     cheer.hidden = false;
     cheer.querySelector('button').focus({ preventScroll: true });
     navigator.vibrate?.([40, 70, 40, 70, 160]); // Android phones feel it; iPhones ignore this
@@ -376,8 +426,8 @@
   function closeCheer() {
     if (cheer.hidden) return;
     cheer.hidden = true;
-    statusEl.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
-    anthems.find((a) => a.n === state.voted)?.vote.focus({ preventScroll: true });
+    ballot.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    hint.focus({ preventScroll: true });
   }
   cheer.addEventListener('click', (e) => { if (e.target === cheer || e.target.closest('button')) closeCheer(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCheer(); });
@@ -401,34 +451,34 @@
     });
     a.range.addEventListener('input', () => { audio.currentTime = +a.range.value; render(); });
 
-    a.vote.addEventListener('click', async () => {
-      if (state.voted || state.sending) return;
-      if (a.vote.getAttribute('aria-disabled') === 'true') { // the tap gets its answer on the button itself, which is on screen
-        state.nudge = a.n; render();
-        return setTimeout(() => { state.nudge = 0; render(); }, 2500);
-      }
-      clearTimeout(disarm);
-      if (state.armed !== a.n) { // first tap arms, second tap votes: a stray tap while scrolling can't cast a vote
-        state.armed = a.n; state.error = '';
-        disarm = setTimeout(() => { state.armed = 0; render(); }, 5000);
-        return render();
-      }
-      state.sending = true; render();
-      try {
-        const r = await fetch('/api/vote', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ voter, choice: a.n, heard1: anthems[0].heard, heard2: anthems[1].heard }) });
-        const j = await r.json();
-        if (!r.ok) throw new Error(j.error);
-        state.voted = j.choice; state.already = !!j.already;
-        store.set('vote', j.choice);
-      } catch {
-        state.error = "Your vote didn't go through. Check your connection and tap the button again.";
-      }
-      state.sending = false; state.armed = 0; render();
-      if (state.voted && !state.already) celebrate(a);
-      else statusEl.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
-    });
   }
+
+  ballot.addEventListener('change', (e) => { state.choice = +e.target.value; state.error = ''; render(); });
+  // a tap on a locked choice gets its answer right above the buttons
+  ballot.addEventListener('click', (e) => {
+    if (!e.target.closest('.choice') || state.voted || !radios[0].disabled) return;
+    state.nudged = true; render();
+    hint.classList.remove('nudge'); void hint.offsetWidth; hint.classList.add('nudge');
+  });
+  ballot.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!state.choice || state.voted || state.sending) return;
+    const from = submit.getBoundingClientRect(); // the burst starts here; the button hides once the vote is in
+    state.sending = true; render();
+    try {
+      const r = await fetch('/api/vote', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ voter, choice: state.choice, heard1: anthems[0].heard, heard2: anthems[1].heard }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      state.voted = j.choice; state.already = !!j.already;
+      store.set('vote', j.choice);
+    } catch {
+      state.error = "Your vote didn't go through. Check your connection and tap Submit again.";
+    }
+    state.sending = false; render();
+    if (state.voted && !state.already) celebrate(state.voted, from);
+    else hint.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+  });
 
   render();
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
