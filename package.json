@@ -1,0 +1,13 @@
+{
+  "name": "zydus-75-anthem",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env.local scripts/dev.mjs",
+    "db": "node --env-file=.env.local scripts/db-setup.mjs",
+    "check": "node --env-file=.env.local scripts/check.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

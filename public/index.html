@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#009da4">
+<title>Zydus at 75: choose our anthem</title>
+<meta property="og:title" content="Zydus at 75: choose our anthem">
+<meta property="og:description" content="Listen to two anthem options and vote for the one that best reflects the Zydus journey. Confidential: please don't share outside your group.">
+<meta name="description" content="Listen to two anthem options and vote for the one that best reflects the Zydus journey.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/exo-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Zydus's own palette (zyduslife.com): teal wordmark, magenta "Dedicated To Life", grey text, Exo type.
+     Teal is for listening, magenta for voting. Both anthems look exactly alike: the page must not favour either. */
+  @font-face { font-family: Exo; src: url(/fonts/exo-var.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+  :root {
+    --paper: #ffffff;
+    --mist: #f2fafa;        /* anthem panels */
+    --tint: #c4e6e8;        /* unplayed bars, rules, locked buttons */
+    --ink: #17363a;         /* headings */
+    --text: #4a4a4a;        /* Zydus body grey */
+    --quiet: #646464;
+    --teal: #009da4;        /* Zydus teal: played bars, play button */
+    --teal-ink: #007f85;    /* teal dark enough for text and white-on-teal */
+    --magenta: #a04a8e;     /* Zydus magenta, deepened for white text: the vote */
+    --font: Exo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 400 1.0625rem/1.6 var(--font); }
+  main { max-width: 66rem; margin: 0 auto;
+         padding: max(2.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 3rem max(1.25rem, env(safe-area-inset-left)); }
+
+  .byline { margin: 0 0 .5rem; color: var(--teal-ink); font-weight: 650; font-size: 1rem; }
+  h1 { margin: 0; color: var(--ink); font: 700 clamp(2.125rem, 7.5vw, 3.75rem)/1.05 var(--font); letter-spacing: -.015em; max-width: 14ch; }
+  .intro { margin: 1rem 0 0; max-width: 38rem; }
+
+  .anthems { margin-top: 2rem; display: grid; gap: 1rem; }
+  .anthem { background: var(--mist); border: 1px solid #dcefef; border-radius: 1.5rem; padding: 1.5rem 1.25rem; }
+  @media (min-width: 44rem) {
+    .anthems { grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+    .anthem { padding: 1.75rem; }
+  }
+
+  .head { display: flex; align-items: center; gap: .875rem; }
+  h2 { margin: 0; color: var(--ink); font: 650 1.375rem/1.1 var(--font); }
+  .len { margin-left: auto; color: var(--quiet); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+
+  .play { flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 2px solid var(--teal); background: var(--paper);
+          color: var(--teal-ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .play svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+  .play .pause, .anthem.playing .play .go { display: none; }
+  .anthem.playing .play .pause { display: block; }
+  .anthem.playing .play { background: var(--teal-ink); border-color: var(--teal-ink); color: #fff; }
+  .anthem.loading .play { animation: breathe 1s ease-in-out infinite alternate; }
+  @keyframes breathe { to { opacity: .45; } }
+
+  /* the song's own waveform is the progress bar; the range input on top does seeking and the keyboard */
+  .wave { position: relative; height: 4rem; margin: 1.25rem 0 .5rem; border-radius: .25rem; }
+  .wave:has(input:focus-visible) { outline: 2px solid var(--teal-ink); outline-offset: 4px; }
+  .bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; }
+  .bars i { flex: 1; height: var(--h); background: var(--tint); border-radius: 2px; }
+  .bars.on { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+  .bars.on i { background: var(--teal); }
+  .wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  body:not(.ready) .bars i { transform: scaleY(.06); }
+  .bars i { transition: transform .7s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 6ms); }
+  @media (max-width: 22rem) { .bars { gap: 1px; } }
+
+  .meta { display: flex; justify-content: space-between; color: var(--quiet); font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .heard-mark { opacity: 0; transition: opacity .3s; font-weight: 600; }
+  .anthem.heard .heard-mark { opacity: 1; color: var(--teal-ink); }
+
+  .vote { width: 100%; min-height: 3.25rem; margin-top: 1.25rem; border-radius: 999px; border: 2px solid var(--tint);
+          background: var(--paper); color: var(--quiet); font: 650 1rem/1.2 var(--font); cursor: pointer; padding: .75rem 1rem; }
+  .open .vote { border-color: var(--teal-ink); color: var(--teal-ink); }
+  .vote.armed, .vote.mine { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+  .voted .vote:not(.mine) { visibility: hidden; }
+  .vote[aria-busy="true"] { opacity: .7; }
+
+  button:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; }
+
+  .status { margin: 1.25rem 0 0; min-height: 3.2em; font-size: 1rem; color: var(--ink); }
+  .voted .status { font: 650 clamp(1.25rem, 4.5vw, 1.625rem)/1.3 var(--font); color: var(--magenta); }
+  .status.error { color: #b3261e; }
+  footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #dcefef; color: var(--quiet); font-size: .875rem; }
+  footer p { margin: 0 0 .5rem; max-width: 38rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bars i { transition: none; }
+    .anthem.loading .play { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main id="poll">
+  <p class="byline">Zydus at 75</p>
+  <h1>Which anthem tells our story?</h1>
+  <p class="intro">As Zydus prepares to celebrate 75 years, we want to find the music that best captures our legacy,
+    our milestones and where we are headed. Listen to both options and vote for the one that best reflects the spirit
+    and journey of Zydus.</p>
+
+  <div class="anthems">
+    <!-- data-peaks: scripts/peaks.mjs. Both anthems are styled the same on purpose: the page must not favour either. -->
+    <article class="anthem" data-n="1" data-dur="192"
+      data-peaks="12,24,46,63,64,65,69,67,61,69,62,67,69,66,62,66,64,61,67,73,90,76,71,74,81,81,75,76,68,78,73,72,62,60,68,62,52,66,59,52,69,52,81,76,87,79,74,87,73,75,90,91,89,90,93,91,100,89,78,89,87,97,96,82,55,16,17,20,49,33,44,20">
+      <div class="head">
+        <button class="play" type="button" aria-label="Play Anthem 1">
+          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+        </button>
+        <h2>Anthem 1</h2>
+        <span class="len">3:11</span>
+      </div>
+      <div class="wave"><div class="bars"></div><div class="bars on" aria-hidden="true"></div>
+        <input type="range" min="0" max="192" step="1" value="0" aria-label="Anthem 1 position"></div>
+      <div class="meta"><span class="time">0:00</span><span class="heard-mark">Heard</span></div>
+      <audio src="/anthem-1.mp3" preload="none"></audio>
+      <button class="vote" type="button" aria-disabled="true">Vote for Anthem 1</button>
+    </article>
+
+    <article class="anthem" data-n="2" data-dur="233"
+      data-peaks="33,48,50,56,65,76,84,81,84,82,87,84,83,85,84,86,76,83,76,82,87,84,90,88,91,90,90,95,83,89,85,75,80,82,89,85,89,91,91,85,90,85,90,95,85,82,85,81,99,84,83,81,81,95,91,91,91,90,99,91,88,92,86,100,96,82,83,85,92,96,33,12">
+      <div class="head">
+        <button class="play" type="button" aria-label="Play Anthem 2">
+          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+        </button>
+        <h2>Anthem 2</h2>
+        <span class="len">3:53</span>
+      </div>
+      <div class="wave"><div class="bars"></div><div class="bars on" aria-hidden="true"></div>
+        <input type="range" min="0" max="233" step="1" value="0" aria-label="Anthem 2 position"></div>
+      <div class="meta"><span class="time">0:00</span><span class="heard-mark">Heard</span></div>
+      <audio src="/anthem-2.mp3" preload="none"></audio>
+      <button class="vote" type="button" aria-disabled="true">Vote for Anthem 2</button>
+    </article>
+  </div>
+
+  <p class="status" role="status" aria-live="polite"></p>
+
+  <footer>
+    <p>This exercise is confidential. Please don't share the options or this link outside your group.</p>
+    <p>Thank you for taking a moment to take part.</p>
+  </footer>
+</main>
+
+<script>
+  const MIN_SECONDS = 15; // each anthem must play this long before the vote opens; 0 drops the rule
+  const poll = document.getElementById('poll');
+  const statusEl = poll.querySelector('.status');
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  // localStorage can throw in some in-app browsers; then the vote still works, it just isn't remembered
+  const store = {
+    get: (k) => { try { return localStorage.getItem('zydus75.' + k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem('zydus75.' + k, v); } catch {} },
+  };
+  const voter = store.get('voter') || crypto.randomUUID();
+  store.set('voter', voter);
+
+  const state = { voted: +store.get('vote') || 0, already: !!store.get('vote'), armed: 0, sending: false, error: '', nudge: 0 };
+  let disarm;
+
+  const anthems = [...poll.querySelectorAll('.anthem')].map((el) => {
+    const a = { el, n: +el.dataset.n, audio: el.querySelector('audio'), range: el.querySelector('input'),
+                play: el.querySelector('.play'), vote: el.querySelector('.vote'), time: el.querySelector('.time'),
+                dur: +el.dataset.dur, heard: 0, last: 0 };
+    const bars = el.dataset.peaks.split(',').map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join('');
+    el.querySelectorAll('.bars').forEach((b) => (b.innerHTML = bars));
+    return a;
+  });
+
+  function render() {
+    const open = anthems.every((a) => a.heard >= MIN_SECONDS);
+    poll.classList.toggle('voted', !!state.voted);
+    for (const a of anthems) {
+      const t = a.audio.currentTime || 0;
+      a.el.style.setProperty('--p', Math.min(1, t / a.dur));
+      a.range.value = Math.floor(t);
+      a.range.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(a.dur)}`);
+      a.time.textContent = t ? `${mmss(t)} / ${mmss(a.dur)}` : '0:00';
+      a.el.classList.toggle('playing', !a.audio.paused);
+      a.el.classList.toggle('heard', a.heard >= MIN_SECONDS);
+      a.el.classList.toggle('open', open && !state.voted);
+      a.play.setAttribute('aria-label', `${a.audio.paused ? 'Play' : 'Pause'} Anthem ${a.n}`);
+      const mine = state.voted === a.n, armed = state.armed === a.n;
+      a.vote.classList.toggle('mine', mine);
+      a.vote.classList.toggle('armed', armed);
+      a.vote.setAttribute('aria-disabled', String(!open || !!state.voted || state.sending));
+      a.vote.setAttribute('aria-busy', String(state.sending && armed));
+      a.vote.textContent = mine ? 'Your vote' : state.nudge === a.n ? 'Play both anthems first' : armed ? (state.sending ? 'Sending your vote…' : `Tap again to vote for Anthem ${a.n}`) : `Vote for Anthem ${a.n}`;
+    }
+    const missing = anthems.filter((a) => a.heard < MIN_SECONDS);
+    statusEl.classList.toggle('error', !!state.error);
+    statusEl.textContent =
+      state.voted ? (state.already ? `You have already voted for Anthem ${state.voted}. Thank you.` : `Thank you. Your vote for Anthem ${state.voted} is in.`)
+      : state.error ? state.error
+      : state.armed ? `Tap the button again to confirm Anthem ${state.armed}.`
+      : open ? 'You can vote now. Tap the button under the anthem you prefer.'
+      : missing.length === 1 ? `Now play at least ${MIN_SECONDS} seconds of Anthem ${missing[0].n} to vote.`
+      : `To vote, play at least ${MIN_SECONDS} seconds of each anthem.`;
+  }
+
+  for (const a of anthems) {
+    const { audio } = a;
+    a.play.addEventListener('click', () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
+    audio.addEventListener('play', () => { anthems.forEach((b) => b !== a && b.audio.pause()); a.last = audio.currentTime; render(); });
+    audio.addEventListener('pause', render);
+    audio.addEventListener('ended', render);
+    audio.addEventListener('waiting', () => a.el.classList.add('loading'));
+    audio.addEventListener('playing', () => a.el.classList.remove('loading'));
+    audio.addEventListener('loadedmetadata', () => { a.dur = audio.duration; a.range.max = Math.floor(audio.duration); render(); });
+    audio.addEventListener('seeked', () => (a.last = audio.currentTime));
+    // only real listening counts towards "heard": jumps from seeking are skipped
+    audio.addEventListener('timeupdate', () => {
+      const d = audio.currentTime - a.last;
+      a.last = audio.currentTime;
+      if (!audio.paused && d > 0 && d < 1.5) a.heard += d;
+      render();
+    });
+    a.range.addEventListener('input', () => { audio.currentTime = +a.range.value; render(); });
+
+    a.vote.addEventListener('click', async () => {
+      if (state.voted || state.sending) return;
+      if (a.vote.getAttribute('aria-disabled') === 'true') { // the tap gets its answer on the button itself, which is on screen
+        state.nudge = a.n; render();
+        return setTimeout(() => { state.nudge = 0; render(); }, 2500);
+      }
+      clearTimeout(disarm);
+      if (state.armed !== a.n) { // first tap arms, second tap votes: a stray tap while scrolling can't cast a vote
+        state.armed = a.n; state.error = '';
+        disarm = setTimeout(() => { state.armed = 0; render(); }, 5000);
+        return render();
+      }
+      state.sending = true; render();
+      try {
+        const r = await fetch('/api/vote', { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ voter, choice: a.n, heard1: anthems[0].heard, heard2: anthems[1].heard }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error);
+        state.voted = j.choice; state.already = !!j.already;
+        store.set('vote', j.choice);
+      } catch {
+        state.error = "Your vote didn't go through. Check your connection and tap the button again.";
+      }
+      state.sending = false; state.armed = 0; render();
+      statusEl.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
+
+  render();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+</script>
+</body>
+</html>
